@@ -62,5 +62,39 @@ public class GestorSucursal {
     public List<TicketAtencion> getHistorialAtendidos() {
         return new ArrayList<>(historialAtendidos);
     }
+    public TicketAtencion atenderSiguiente() {
+        if (colaEspera.isEmpty()) {
+            return null;
+        }
+
+        TicketAtencion elegido = colaEspera.get(0);
+        for (int i = 1; i < colaEspera.size(); i++) {
+            TicketAtencion candidato = colaEspera.get(i);
+            if (candidato.obtenerNivelPrioridad() < elegido.obtenerNivelPrioridad()) {
+                elegido = candidato;
+            }
+        }
+
+        colaEspera.remove(elegido);
+        elegido.setAtendido(true);
+        historialAtendidos.add(elegido);
+        return elegido;
+    }
+
+    public int getCantidadPendientes() {
+        return colaEspera.size();
+    }
+
+    public int getCantidadAtendidos() {
+        return historialAtendidos.size();
+    }
+
+    public double getTotalComisionesRecaudadas() {
+        double total = 0.0;
+        for (TicketAtencion t : historialAtendidos) {
+            total += t.calcularComision();
+        }
+        return total;
+    }
 }
 
