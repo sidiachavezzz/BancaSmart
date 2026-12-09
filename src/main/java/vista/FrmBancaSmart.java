@@ -393,6 +393,23 @@ import servicio.GestorSucursal;
     }//GEN-LAST:event_btnGenerarTurnoActionPerformed
 
     private void btnAtenderSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtenderSiguienteActionPerformed
+      TicketAtencion atendido = gestor.atenderSiguiente();
+        if (atendido == null) {
+            JOptionPane.showMessageDialog(this,
+                    "No hay turnos pendientes en espera.",
+                    "Cola vacía", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        refrescarTablaEspera();
+        refrescarAtendidosYMetricas();
+
+        JOptionPane.showMessageDialog(this,
+                String.format("Turno %s atendido (%s). Comisión cobrada: L %.2f",
+                        atendido.getNumeroTurno(),
+                        atendido.getNombreCliente(),
+                        atendido.calcularComision()),
+                "BancaSmart - Turno Atendido", JOptionPane.INFORMATION_MESSAGE);
         // TODO add your handling code here:
     }//GEN-LAST:event_btnAtenderSiguienteActionPerformed
 
@@ -439,7 +456,21 @@ import servicio.GestorSucursal;
     
 // TODO add your handling code here:
     }//GEN-LAST:event_cmbTipoGestionActionPerformed
-
+private void refrescarAtendidosYMetricas() {
+        DefaultTableModel modelo = (DefaultTableModel) tblAtendidos.getModel();
+        modelo.setRowCount(0);
+        for (TicketAtencion t : gestor.getHistorialAtendidos()) {
+            modelo.addRow(new Object[]{
+                t.getNumeroTurno(),
+                t.getNombreCliente(),
+                t.getTipoGestion(),
+                String.format("L %.2f", t.calcularComision())
+            });
+        }
+        lblPendientes.setText("Turnos pendientes: " + gestor.getCantidadPendientes());
+        lblAtendidos.setText("Turnos atendidos: " + gestor.getCantidadAtendidos());
+        lblTotalComisiones.setText(String.format("Total Comisiones: L %.2f", gestor.getTotalComisionesRecaudadas()));
+    }
     /**
      * @param args the command line arguments
      */
