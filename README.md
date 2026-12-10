@@ -3,9 +3,6 @@
 # BancaSmart
 ### Simulador de Atención Bancaria y Turnos
 
-[https://img.shields.io/badge/Java-Swing-0D6EFD?style=for-the-badge&logo=openjdk&logoColor=white]
-[https://img.shields.io/badge/Apache%20NetBeans-GUI-0F2D55?style=for-the-badge&logo=apachenetbeanside&logoColor=white]
-
 Aplicación de escritorio en **Java Swing** que simula la emisión de turnos, priorización de clientes y cobro de comisiones en una sucursal bancaria, gestionando toda la cola y el historial en memoria.
 
 </div>
